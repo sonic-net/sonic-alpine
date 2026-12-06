@@ -4,7 +4,7 @@ go 1.25.9
 
 require (
 	github.com/golang/glog v1.2.5
-	github.com/openconfig/lemming v0.5.2-0.20250201002226-290b4fd40bfd
+	github.com/openconfig/lemming v0.7.0
 	google.golang.org/grpc v1.82.1
 )
 
