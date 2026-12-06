@@ -20,8 +20,8 @@ github.com/mdlayher/netlink v1.7.2 h1:/UtM3ofJap7Vl4QWCPDGXY8d3GIY2UGSDbK+QWmY8/
 github.com/mdlayher/netlink v1.7.2/go.mod h1:xraEF7uJbxLhc5fpHL4cPe221LI2bdttWlU+ZGLfQSw=
 github.com/mdlayher/socket v0.5.1 h1:VZaqt6RkGkt2OE9l3GcC6nZkqD3xKeQLyfleW/uBcos=
 github.com/mdlayher/socket v0.5.1/go.mod h1:TjPLHI1UgwEv5J1B5q0zTZq12A/6H7nKmtTanQE37IQ=
-github.com/openconfig/lemming v0.5.2-0.20250201002226-290b4fd40bfd h1:zmkpvVhjqVN1u2ZIgnXPrp/7nSEnM8MPwWjoB8/GQ7M=
-github.com/openconfig/lemming v0.5.2-0.20250201002226-290b4fd40bfd/go.mod h1:hoiqFJnqnHqPv3g4I/POPm7ODXZRAQQRippMAYdk2jQ=
+github.com/openconfig/lemming v0.7.0 h1:0EzsQmIvfB3MoWFKZwzYgI226dTxwFlPe1/dTNZJh1s=
+github.com/openconfig/lemming v0.7.0/go.mod h1:EPviIPg+asQqbVLTv+4z7op6jijq7qoOx3/DWRQoMdA=
 github.com/vishvananda/netlink v1.3.0 h1:X7l42GfcV4S6E4vHTsw48qbrV+9PVojNfIhZcwQdrZk=
 github.com/vishvananda/netlink v1.3.0/go.mod h1:i6NetklAujEcC6fK0JPjT8qSwWyO0HLn4UKG+hGqeJs=
 github.com/vishvananda/netns v0.0.4/go.mod h1:SpkAiCQRtJ6TvvxPnOSyH3BMl6unz3xZlaprSwhNNJM=
