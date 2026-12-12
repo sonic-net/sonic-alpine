@@ -39,7 +39,7 @@ jobs:
         (cd src/sonic-platform-alpinevs/alpinevs-device && dpkg-buildpackage -us -uc -b)
 
     - name: Upload Alpine Artifacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
       with:
         name: alpine-native-debs
         path: |
@@ -71,7 +71,7 @@ jobs:
         (cd src/services/pkt-handler && dpkg-buildpackage -us -uc -b -d)
 
     - name: Upload Libsai Artifacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
       with:
         name: alpine-docker-debs
         path: |
@@ -103,7 +103,7 @@ jobs:
           ls -la final-debs/
 
       - name: Upload single unified artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: alpine-debs
           path: final-debs/*.deb
