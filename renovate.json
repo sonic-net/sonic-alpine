@@ -11,7 +11,7 @@
     {
       "description": "The KNE VM module's main.go uses only the standard library, and its Dockerfile fetches its own Go. Updating go.mod would only drift from that Dockerfile",
       "matchManagers": ["gomod"],
-      "matchFileNames": ["src/deploy/kne/vm/go.mod"],
+      "matchFileNames": ["deploy/vm/go.mod"],
       "enabled": false
     },
     {

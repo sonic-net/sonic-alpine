@@ -24,19 +24,19 @@ jobs:
 
     - name: Install system dependencies
       run: |
-        chmod +x ./install_dependencies.sh
-        ./install_dependencies.sh
+        chmod +x ./build/install_dependencies.sh
+        ./build/install_dependencies.sh
 
     - name: Build Native Packages
       run: |
         echo "Building alpine-init..."
-        (cd src/services/init && dpkg-buildpackage -us -uc -b)
+        (cd platform/services/init && dpkg-buildpackage -us -uc -b)
 
         echo "Building alpine-config..."
-        (cd src/services/config && dpkg-buildpackage -us -uc -b)
+        (cd platform/services/config && dpkg-buildpackage -us -uc -b)
 
         echo "Building alpine-device..."
-        (cd src/sonic-platform-alpinevs/alpinevs-device && dpkg-buildpackage -us -uc -b)
+        (cd platform/device && dpkg-buildpackage -us -uc -b)
 
     - name: Upload Alpine Artifacts
       uses: actions/upload-artifact@v4
@@ -59,16 +59,16 @@ jobs:
 
     - name: Install Host Build Tools
       run: |
-        chmod +x ./install_dependencies.sh
-        ./install_dependencies.sh
+        chmod +x ./build/install_dependencies.sh
+        ./build/install_dependencies.sh
 
     - name: Build lucius-libsai and pkt-handler
       run: |
         echo "Building lucius-libsai..."
-        (cd src/libsai-grpc && dpkg-buildpackage -us -uc -b)
+        (cd dataplane/libsai && dpkg-buildpackage -us -uc -b)
 
         echo "Building pkt-handler ..."
-        (cd src/services/pkt-handler && dpkg-buildpackage -us -uc -b -d)
+        (cd dataplane/pkt-handler && dpkg-buildpackage -us -uc -b -d)
 
     - name: Upload Libsai Artifacts
       uses: actions/upload-artifact@v4
@@ -76,7 +76,7 @@ jobs:
         name: alpine-docker-debs
         path: |
           **/lucius-libsai_*.deb
-          **/lucius-pkt_handler_*.deb
+          **/lucius-pkthandler_*.deb
 
   # Combine all artifacts into a single downloadable zip
   merge-artifacts:
