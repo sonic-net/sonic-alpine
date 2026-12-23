@@ -8,15 +8,13 @@ sonic-alpine is the build system for AlpineVS, an alternative SONiC virtual swit
 
 ```
 sonic-alpine/
-├── alpine-config.mk/.dep      # Build rules for Alpine platform configuration
-├── alpine-device.mk/.dep      # Device/HwSKU data rules
-├── alpine-init.mk/.dep        # Platform initialization rules
-├── docker-syncd-vs.mk/.dep    # Syncd container build with LemmingSAI
-├── docker-syncd-vs/            # Dockerfile and assets for VS syncd
-├── kvm-image.mk/.dep          # KVM image build rules
-├── lemmingsai.mk/.dep         # LemmingSAI SAI library build
-├── one-image.mk/.dep          # ONIE image build rules
-├── onie.mk/.dep               # ONIE installer rules
+├── rules.mk / rules.dep        # Thin entrypoints including build/*.{mk,dep}
+├── build/                      # .mk/.dep build rules, build scripts, sonic-version/
+├── dockers/                    # SONiC switch containers (docker-sonic-alpinevs/, docker-syncd-vs/)
+├── platform/                   # Device configs, boot services, sonic_platform API, sonic-xcvrd
+├── dataplane/                  # Lemming submodule, libsai, and pkt-handler packaging
+├── deploy/                     # KNE topologies, config_db, and AVS VM wrapper container
+├── tools/                      # Official image downloaders, OTG suite, P4RT/SAI samples
 ├── .gitmodules                 # Git submodule references
 └── README.md
 ```
@@ -47,8 +45,8 @@ echo "ENABLE_TRANSLIB_WRITE = y" >> rules/config.user
 PLATFORM=alpinevs make configure
 
 # Build targets
-make target/sonic-alpinevs.img.gz          # KVM image
-./alpine/build_alpinevs_container.sh       # Container image
+make target/sonic-alpinevs.img.gz                     # KVM image
+./platform/alpinevs/build/build_alpinevs_container.sh  # Container image
 ```
 
 ## Language & Style

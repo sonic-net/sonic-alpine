@@ -1,0 +1,52 @@
+# Debian build artifacts
+*.deb
+*.ddeb
+*.buildinfo
+*.changes
+*.debhelper
+*.substvars
+DEBIAN/
+.tmp_versions
+.finished.build
+**/debian/.debhelper/
+**/debian/debhelper-build-stamp
+**/debian/files
+**/debian/*.debhelper.log
+**/debian/tmp/
+/dataplane/libsai/debian/lucius-libsai/
+/dataplane/pkt-handler/debian/lucius-pkthandler/
+/platform/services/config/debian/alpine-config/
+/platform/services/init/debian/alpine-init/
+/platform/device/debian/alpine-device/
+
+# Compiled binaries and toolchains
+/dataplane/libsai/libsai.so
+/dataplane/libsai/pkthandler
+/dataplane/pkt-handler/pkt-handler
+/dataplane/pkt-handler/go_dist/
+/deploy/vm/vm.img
+
+# Python build & test artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pybuild/
+.pytest_cache/
+venv/
+/platform/sonic-xcvrd/build/
+/platform/sonic-xcvrd/dist/
+/platform/api/build/
+/platform/api/dist/
+
+# AVS-lite generated Docker build artifacts
+/dockers/docker-sonic-alpinevs/bin/
+/dockers/docker-sonic-alpinevs/debs/
+/dockers/docker-sonic-alpinevs/files/
+/dockers/docker-sonic-alpinevs/python-debs/
+/dockers/docker-sonic-alpinevs/python-wheels/
+/dockers/docker-sonic-alpinevs/vcache/
+/dockers/docker-sonic-alpinevs/buildinfo/
+/dockers/docker-sonic-alpinevs/Dockerfile
+/dockers/docker-sonic-alpinevs/Dockerfile.cleanup
+/dockers/docker-sonic-alpinevs/git_commits
+/dockers/docker-sonic-alpinevs/manifest.json

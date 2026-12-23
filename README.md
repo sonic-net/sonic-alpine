@@ -75,7 +75,7 @@ kind load docker-image us-west1-docker.pkg.dev/openconfig-lemming/release/lucius
 
 4. Create the two switch Alpine topology:
 
-- Open the [twodut-alpine-vs.pb.txt](https://github.com/sonic-net/sonic-alpine/blob/master/src/deploy/kne/twodut-alpine-vs.pb.txt) file and ensure that it points to the correct Alpine and Lucius images. You can find the name of the images from the output of 'docker images -a'. For example,
+- Open the [twodut-alpine-vs.pb.txt](https://github.com/sonic-net/sonic-alpine/blob/master/deploy/twodut-alpine-vs.pb.txt) file and ensure that it points to the correct Alpine and Lucius images. You can find the name of the images from the output of 'docker images -a'. For example,
 ```
 docker images -a | grep lucius
 us-west1-docker.pkg.dev/openconfig-lemming/release/lucius:ga   01b58c448eaf       217MB      0B
@@ -84,7 +84,7 @@ docker images -a | grep alpine
 alpine-vs:latest                                               ebd8a4a5b357      5.04GB      0B
 ```
 
-- Create the KNE topology. Run this from the [src/deploy/kne](https://github.com/sonic-net/sonic-alpine/tree/master/src/deploy/kne) directory.
+- Create the KNE topology. Run this from the [deploy](https://github.com/sonic-net/sonic-alpine/tree/master/deploy) directory.
 ```
 kne create twodut-alpine-vs.pb.txt
 ```
@@ -144,7 +144,7 @@ You can get the pre-built AlpineVS image in one of the following ways:
 
 1. **Run the download script**
 
-On a Linux system, run the [image download script](https://github.com/sonic-net/sonic-alpine/blob/master/utils/get_official_build.sh)
+On a Linux system, run the [image download script](https://github.com/sonic-net/sonic-alpine/blob/master/tools/get_official_build.sh)
 ```
 sudo apt install jq (if not already present)
 get_official_build.sh
@@ -201,16 +201,16 @@ Unlike AVS, AVS-lite does not need separate installation of Lemming.
 
 4. Create the two switch Alpine topology:
 
-- Open the [twodut-single-docker-alpinevs.txt](https://github.com/sonic-net/sonic-alpine/blob/master/src/deploy/kne/twodut-single-docker-alpinevs.txt) file. Note that this is not the same topolgy file used for AVS. Ensure that it points to the correct Alpine image name. You can find the name of the image from the output of 'docker images -a'. For example,
+- Open the [twodut-single-docker-alpinevs.pb.txt](https://github.com/sonic-net/sonic-alpine/blob/master/deploy/twodut-single-docker-alpinevs.pb.txt) file. Note that this is not the same topolgy file used for AVS. Ensure that it points to the correct Alpine image name. You can find the name of the image from the output of 'docker images -a'. For example,
 
 ```
 docker images -a | grep alpine
 docker-sonic-alpinevs:latest   172d5653b820      1.21GB             0B
 ```
 
-- Create the KNE topology. Run this from the [src/deploy/kne](https://github.com/sonic-net/sonic-alpine/tree/master/src/deploy/kne) directory.
+- Create the KNE topology. Run this from the [deploy](https://github.com/sonic-net/sonic-alpine/tree/master/deploy) directory.
 ```
-kne create twodut-single-docker-alpinevs.txt
+kne create twodut-single-docker-alpinevs.pb.txt
 ```
 Confirm that the alpine-ctl and alpine-dut are in running state.
 ```
@@ -248,7 +248,7 @@ You can get the pre-built AlpineVS-lite image in one of the following ways:
 
 1. **Run the download script**
 
-On a Linux system, run the [image download script](https://github.com/sonic-net/sonic-alpine/blob/master/utils/get_official_avslite_image.sh)
+On a Linux system, run the [image download script](https://github.com/sonic-net/sonic-alpine/blob/master/tools/get_official_avslite_image.sh)
 ```
 sudo apt install jq (if not already present)
 get_official_build.sh

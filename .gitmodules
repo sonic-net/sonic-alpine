@@ -1,3 +1,3 @@
-[submodule "libsai-grpc/lemming"]
-	path = src/libsai-grpc/lemming
+[submodule "dataplane/lemming"]
+	path = dataplane/lemming
 	url = https://github.com/openconfig/lemming.git
